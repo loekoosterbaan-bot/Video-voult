@@ -1,0 +1,41 @@
+VIDEOVAULT – Android broncode, prototype 1.0
+
+Jouw kanaal staat al ingevuld: https://www.youtube.com/@loekoosterbaan9024
+De app gebruikt yt-dlp via youtubedl-android en FFmpeg om eigen openbare
+uploads, Shorts en voltooide streams te proberen downloaden als MP4.
+Privévideo's vereisen je eigen ingelogde toegang. Download ze via YouTube
+Studio of Google Takeout en importeer de MP4-bestanden via Delen.
+
+INSTALLEREN / BOUWEN
+Dit ZIP-bestand is broncode, GEEN installeerbare APK. De Android SDK en
+Gradle waren in de maakomgeving niet beschikbaar; compilatie en echte
+YouTube-downloads zijn niet getest.
+1. Pak de ZIP uit op een computer.
+2. Open de map VideoVault in Android Studio. Installeer SDK 36 en JDK 17.
+3. Gebruik Gradle 8.13 (of laat Android Studio de wrapper configureren).
+4. Kies Build > Generate App Bundles or APKs > Generate APKs.
+   De debug-APK staat daarna in app/build/outputs/apk/debug/app-debug.apk.
+Alternatief: upload de projectinhoud (inclusief verborgen .github-map)
+naar de hoofdmap van een eigen GitHub-repository. De meegeleverde workflow
+probeert een debug-APK te bouwen; download bij een succesvolle run het
+artifact VideoVault-APK. Dit is niet vooraf uitgevoerd of geverifieerd.
+De app is ingesteld op ARM64-Android (zoals de Galaxy A35).
+
+GEBRUIK
+- Tik op Archiveer alle video's en Shorts. De app probeert /videos,
+  /shorts en /streams en slaat videobestanden en beschikbare JSON-metadata
+  en thumbnails lokaal op. Bestandsnamen bevatten titel en video-ID.
+- Houd de app geopend; deze prototypeversie heeft geen foreground service.
+- Een downloadarchief voorkomt dubbele downloads. Verwijderde downloads
+  blijven in deze lijst staan en worden niet automatisch opnieuw opgehaald.
+- Via MP4 toevoegen of Android Delen kun je lokale MP4's kopiëren.
+- Export naar een nieuwe map of ZIP via Androids bestandskiezer.
+- Exporteer voordat je de app verwijdert: app-opslag wordt bij verwijderen gewist.
+- Niet alle YouTube-metadata (zoals kanaalstatistieken en reacties) wordt
+  bewaard. Google Takeout is de officiële route voor uitgebreidere gegevens.
+- YouTube kan downloads blokkeren; geen garantie dat elk bestand beschikbaar
+  is. Alleen voor eigen of toegestane video's; geen login-omzeiling.
+
+Bronnen: https://github.com/yausername/youtubedl-android
+https://github.com/yt-dlp/yt-dlp
+https://takeout.google.com/
